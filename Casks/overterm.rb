@@ -13,7 +13,7 @@ cask "overterm" do
   end
 
   depends_on arch: :arm64
-  depends_on macos: :ventura
+  depends_on macos: :sequoia
 
   app "Overterm.app"
 
@@ -27,9 +27,15 @@ cask "overterm" do
   ]
 
   caveats <<~EOS
-    Overterm isn't notarized yet. The first time, open it with
-    right-click → Open (macOS 15: System Settings → Privacy & Security →
-    Open Anyway), or run:
+    Overterm is signed ad hoc and not notarized, so macOS blocks the first
+    open (right-click → Open no longer gets past this on macOS 15):
+      1. Open Overterm and choose Done when macOS says it was not opened.
+      2. System Settings → Privacy & Security → Open Anyway, then your
+         password and Open Anyway again.
+    Or remove the quarantine mark instead:
       xattr -dr com.apple.quarantine #{appdir}/Overterm.app
+    Each update is a new app to macOS, so a permission such as the
+    microphone may be asked for again.
+    Step by step: https://github.com/Overcraft-hq/overterm#the-first-open
   EOS
 end
