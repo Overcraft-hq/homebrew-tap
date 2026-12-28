@@ -1,6 +1,6 @@
 cask "overterm" do
-  version "2.0.6"
-  sha256 "dc13261ac2a6ebd51d9ffdda9c8e5c26db6048192ba3ee3d30ba7a918eada37a"
+  version "2.0.7"
+  sha256 "9b180c2814c7919363c2dd7255c24676e2f8e0356f2ff88b9f0482b359975d02"
 
   url "https://github.com/Overcraft-hq/overterm/releases/download/v#{version}/Overterm-#{version}.dmg"
   name "Overterm"
